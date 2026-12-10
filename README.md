@@ -39,3 +39,9 @@ Remove the component to let the machine read as idle again.
 `setup.sh` installs if it is missing.
 
 `./run.sh` runs the module from source, for use as a local module's `executable_path`.
+
+## Release
+
+Publishing a GitHub release whose tag is a version, such as `0.0.1`, starts a Viam cloud build of that tag for every
+platform in `meta.json`'s `build.arch` and uploads each build to the registry as that version. The workflow needs
+the repository secrets `viam_key_id` and `viam_key_value`, an API key for the organization that owns the module.
