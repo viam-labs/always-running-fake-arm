@@ -13,7 +13,7 @@ from viam.resource.types import Model, ModelFamily
 
 KINEMATICS = json.dumps(
     {
-        "name": "always-running-arm",
+        "name": "always-running-fake-arm",
         "kinematic_param_type": "SVA",
         "links": [{"id": "base_link", "parent": "world", "translation": {"x": 0, "y": 0, "z": 100}}],
         "joints": [
@@ -30,14 +30,14 @@ KINEMATICS = json.dumps(
 ).encode()
 
 
-class AlwaysRunningArm(Arm, EasyResource):
+class AlwaysRunningFakeArm(Arm, EasyResource):
     """A fake one-joint arm whose is_moving is always True.
 
     Anything that waits for a machine's actuators to go idle, such as a simulation idle timer, never sees this
     machine as idle while the arm is configured. Moves are accepted and only remembered.
     """
 
-    MODEL: ClassVar[Model] = Model(ModelFamily("viam-labs", "always-running-arm"), "arm")
+    MODEL: ClassVar[Model] = Model(ModelFamily("viam-labs", "always-running-fake-arm"), "arm")
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -135,7 +135,7 @@ class AlwaysRunningArm(Arm, EasyResource):
         timeout: float | None = None,
         **kwargs,
     ):
-        raise NotImplementedError("always-running-arm has no manual mode")
+        raise NotImplementedError("always-running-fake-arm has no manual mode")
 
     async def get_3d_models(
         self, *, extra: dict[str, Any] | None = None, timeout: float | None = None, **kwargs

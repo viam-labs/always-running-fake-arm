@@ -1,11 +1,11 @@
-# always-running-arm
+# always-running-fake-arm
 
 A Viam module with one model: a fake arm that always reports it is moving.
 
 Anything that waits for a machine's actuators to go idle never sees a machine with this arm as idle. It was written
 to keep a simulation sandbox from being torn down by its idle timer.
 
-## Model viam-labs:always-running-arm:arm
+## Model viam-labs:always-running-fake-arm:arm
 
 A one-joint fake arm. `IsMoving` is always `true`, including after `Stop`. Moves are accepted and only remembered:
 `GetJointPositions` and `GetEndPosition` return the last commanded values. It has no attributes.
@@ -15,16 +15,16 @@ A one-joint fake arm. `IsMoving` is always `true`, including after `Stop`. Moves
   "modules": [
     {
       "type": "registry",
-      "name": "always-running-arm",
-      "module_id": "viam-labs:always-running-arm",
+      "name": "always-running-fake-arm",
+      "module_id": "viam-labs:always-running-fake-arm",
       "version": "latest"
     }
   ],
   "components": [
     {
-      "name": "always-running-arm",
+      "name": "always-running-fake-arm",
       "api": "rdk:component:arm",
-      "model": "viam-labs:always-running-arm:arm",
+      "model": "viam-labs:always-running-fake-arm:arm",
       "attributes": {}
     }
   ]
