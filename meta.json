@@ -1,0 +1,22 @@
+{
+  "$schema": "https://dl.viam.dev/module.schema.json",
+  "module_id": "viam-labs:always-running-arm",
+  "visibility": "public_unlisted",
+  "url": "https://github.com/viam-labs/always-running-fake-arm",
+  "description": "A fake arm that always reports it is moving, so a machine never reads as idle.",
+  "models": [
+    {
+      "api": "rdk:component:arm",
+      "model": "viam-labs:always-running-arm:arm",
+      "short_description": "Fake one-joint arm whose IsMoving is always true.",
+      "markdown_link": "README.md#model-viam-labsalways-running-armarm"
+    }
+  ],
+  "entrypoint": "dist/main",
+  "build": {
+    "setup": "./setup.sh",
+    "build": "./build.sh",
+    "path": "dist/archive.tar.gz",
+    "arch": ["linux/amd64", "linux/arm64"]
+  }
+}
